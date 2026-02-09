@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup defining routes for Signup, Menu, Enjoy, Today Special, and Old Memory pages with AppLayout as root.",
+  "frontend/src/components/AppLayout.tsx": "Root layout wrapper providing consistent gradient background (rose/pink/peach) across all pages via Outlet.",
+  "frontend/src/pages/SignupPage.tsx": "Landing page with name, password, and confirm password inputs; conditionally shows Create button when all fields filled; validates password match before navigating to menu.",
+  "frontend/src/pages/MenuPage.tsx": "Menu page displaying three option cards (Enjoy, Today Special, Old Memory) with icons and gradients that navigate to respective pages.",
+  "frontend/src/pages/EnjoyPage.tsx": "Interactive mini-game page passing glowingIndex and tileOrder props to child components, coordinating button grid, letter tiles, game state, instructions, and win condition with back-to-menu navigation.",
+  "frontend/src/pages/TodaySpecialPage.tsx": "Today Special page with scratch-to-reveal interaction showing glowing heart with alternating messages; poem text is hidden until reveal threshold is met, then displays with back-to-menu button.",
+  "frontend/src/pages/OldMemoryPage.tsx": "Page with Star and Moon buttons opening external links, romantic message text, and Close button that reloads the app.",
+  "frontend/src/hooks/useEnjoyGame.ts": "Custom hook managing Enjoy game state with fixed glowing button movement logic that ensures each of the first 5 taps relocates to a different random index, then transitions to stationary phase for crack/blast sequence.",
+  "frontend/src/components/enjoy/GlowingButtonGrid.tsx": "Component rendering 8-button grid with glowingIndex prop from game state, applying strong blink animation during moving phase and static highlight during stationary/crack/blast phases.",
+  "frontend/src/components/enjoy/LetterTiles.tsx": "Component displaying 8 letter tiles with tap-to-swap interaction using tileOrder prop, selected state highlighting, and completed state when correctly arranged.",
+  "frontend/src/components/today-special/ScratchCard.tsx": "Refactored scratch-to-reveal component using pointer events with pointer capture to prevent page scroll/overscroll during scratching, renders a light gradient cover (white to cream) with visible texture instead of solid pink, and triggers reveal callback when ~50% is scratched.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using rose/pink/peach romantic palette, custom fonts (Inter, Playfair Display), heart-shape component class, and scratch-surface utilities (touch-action: none, overscroll-behavior: contain) to lock page movement during scratch interaction.",
+  "frontend/tailwind.config.js": "Tailwind configuration with romantic color tokens, custom fonts, shadows, and keyframe animations including strong-blink for Enjoy game and heart-pulse for the glowing heart effect.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as backend has no methods; all game logic is client-side.",
+  "frontend/public/assets/generated/today-special-photo.dim_1080x1920.png": "Static image asset (Instagram screenshot with Hindi poetry) used in Today Special scratch-to-reveal feature.",
+  "frontend/src/components/today-special/GlowingHeart.tsx": "Reusable component rendering an animated SVG heart with continuous pulse/glow effect and alternating \"Love you\"/\"Miss you\" text that fades in and out every 3 seconds."
+}

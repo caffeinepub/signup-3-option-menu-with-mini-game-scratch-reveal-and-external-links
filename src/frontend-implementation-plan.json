@@ -1,0 +1,64 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Today Special ScratchCard: lock page while scratching, update overlay appearance, and ensure build succeeds",
+  "requirements": [
+    {
+      "id": "REQ-23",
+      "summary": "Prevent any page scroll/overscroll/pull-to-refresh during ScratchCard scratching on mouse and touch while keeping scratch/reveal behavior intact.",
+      "acceptanceCriteria": [
+        "While scratching (dragging) on the ScratchCard overlay on desktop, the page does not scroll and the scratch gesture continues smoothly.",
+        "While scratching on mobile/touch devices, the page does not overscroll/bounce and pull-to-refresh is not triggered from the scratch surface.",
+        "Scratching continues to work (scratched areas are erased) and the reveal threshold behavior remains intact (~50% scratched triggers reveal)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/today-special/ScratchCard.tsx",
+          "operation": "modify",
+          "description": "Harden scratch interaction handling to prevent page movement: use pointer events (pointerdown/move/up) with pointer capture to keep the gesture on-canvas, add explicit prevention of default scrolling behavior for touch/pointer moves originating on the scratch surface (including configuring listeners to allow preventDefault), and apply/ensure touch-action/overscroll containment on the scratch container so mobile overscroll/pull-to-refresh is not initiated from the scratch area while preserving the current ~50% reveal threshold logic."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust a reusable CSS utility/class for the scratch surface/container to disable touch-driven scrolling/gesture navigation from that element (e.g., touch-action none and overscroll-behavior contain) without affecting the rest of the page scroll behavior; wire the class usage from ScratchCard. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Change the ScratchCard cover overlay to a light/white (or subtle multi-color) fully-opaque cover with a visible light texture effect, replacing the solid pink (#f43f5e), without altering reveal behavior.",
+      "acceptanceCriteria": [
+        "Before scratching, the ScratchCard overlay is fully opaque and is not the solid color #f43f5e.",
+        "A subtle texture effect remains visible on the overlay (e.g., speckle/grain), similar to the current implementation.",
+        "After scratching, erased regions reveal the underlying content exactly as before."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/today-special/ScratchCard.tsx",
+          "operation": "modify",
+          "description": "Update the canvas cover rendering in initializeCanvas to replace the solid #f43f5e fill with a light/white or subtle multi-color opaque cover (e.g., light gradient) and keep/adjust the existing texture pass (speckle/grain) so it remains visible while fully opaque; ensure the scratch composite operation still erases to reveal underlying content exactly as before."
+        }
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "summary": "Resolve any frontend build-blocking issues and retry build/deployment so the app ships with the scratch card fixes.",
+      "acceptanceCriteria": [
+        "The project builds successfully without errors.",
+        "A deployment can be produced successfully after the changes are implemented."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/today-special/ScratchCard.tsx",
+          "operation": "modify",
+          "description": "Address any TypeScript/React build errors introduced or revealed by the interaction changes (event typing, pointer event support, passive listener constraints, SSR-safe window usage) so the project compiles cleanly."
+        },
+        {
+          "path": "frontend/src/pages/TodaySpecialPage.tsx",
+          "operation": "modify",
+          "description": "If build errors are related to Today Special page wiring (imports, props, conditional rendering), adjust to align with the updated ScratchCard API/behavior while keeping existing page layout and reveal flow unchanged (no new routes/pages)."
+        }
+      ]
+    }
+  ]
+}

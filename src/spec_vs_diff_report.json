@@ -1,0 +1,33 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T09:12:35.923Z",
+  "summary": "REQ-23 and REQ-24 appear to be implemented via pointer-event handling (preventDefault + pointer capture) in the ScratchCard component and CSS interaction locks (touch-action: none; overscroll-behavior: contain), and the scratch overlay was changed from solid pink to a light gradient with a speckle/grain texture. There is no clear evidence in the diff summary of any build/deployment error fixes or other changes that would satisfy REQ-25.",
+  "missing_requirements": [
+    {
+      "id": "REQ-25",
+      "requirement": "Retry the build/deployment and fix any blocking build errors so the app successfully deploys with the scratch card fixes.",
+      "reason": "The diff shows scratch interaction and styling changes, but does not show any changes that clearly address build/deployment failures (e.g., dependency/config fixes, build script changes, CI fixes) or otherwise provide evidence that prior blocking build errors were resolved.",
+      "evidence": [
+        "frontend/src/components/today-special/ScratchCard.tsx",
+        "frontend/src/index.css"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a `.peach-50` utility class (and dark variant) in global CSS.",
+      "reason": "Not requested by any of REQ-23/24/25; appears to be a general styling utility unrelated to the scratch-card movement lock or overlay color change.",
+      "evidence": [
+        "frontend/src/index.css"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/today-special/ScratchCard.tsx",
+    "frontend/src/index.css",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-prevent-the-today-special-scratch-interaction-from-causing-any-page-movement-scrolling-jumping-while-the-user-scratches-on-the-scratchcard-surface-mouse-or-touch-including-preventing-mobile-overscroll-pull-to-refresh-initiated-from-the-scratch-area",
+      "featureTitle": "Prevent the Today Special scratch interaction from causing any page movement/scrolling/jumping while the user scratches on the ScratchCard surface (mouse or touch), including preventing mobile overscroll/pull-to-refresh initiated from the scratch area.",
+      "files": [
+        "frontend/src/components/today-special/ScratchCard.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-change-the-scratchcard-scratch-cover-overlay-color-so-it-is-not-the-current-solid-pink-f43f5e-use-a-light-white-cover-color-or-a-subtle-multi-color-cover-keeping-it-fully-opaque-before-scratching-and-retaining-a-light-texture-effect",
+      "featureTitle": "Change the ScratchCard scratch cover overlay color so it is not the current solid pink (#f43f5e). Use a light/white cover color or a subtle multi-color cover, keeping it fully opaque before scratching and retaining a light texture effect.",
+      "files": [
+        "frontend/src/components/today-special/ScratchCard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-retry-the-build-deployment-and-fix-any-blocking-build-errors-so-the-app-successfully-deploys-with-the-scratch-card-fixes",
+      "featureTitle": "Retry the build/deployment and fix any blocking build errors so the app successfully deploys with the scratch card fixes.",
+      "files": [
+        "frontend/src/components/today-special/ScratchCard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-25"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

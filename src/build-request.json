@@ -1,0 +1,77 @@
+{
+  "kind": "build_request",
+  "title": "Fix Today Special scratch card: prevent page movement while scratching and change scratch overlay color; retry deployment",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-23",
+      "text": "Prevent the Today Special scratch interaction from causing any page movement/scrolling/jumping while the user scratches on the ScratchCard surface (mouse or touch), including preventing mobile overscroll/pull-to-refresh initiated from the scratch area.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Waps try kro bnane ka jyada nhi to vo screech card hile na or uska colour change kr do"
+        ]
+      },
+      "acceptanceCriteria": [
+        "While scratching (dragging) on the ScratchCard overlay on desktop, the page does not scroll and the scratch gesture continues smoothly.",
+        "While scratching on mobile/touch devices, the page does not overscroll/bounce and pull-to-refresh is not triggered from the scratch surface.",
+        "Scratching continues to work (scratched areas are erased) and the reveal threshold behavior remains intact (~50% scratched triggers reveal)."
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Change the ScratchCard scratch cover overlay color so it is not the current solid pink (#f43f5e). Use a light/white cover color or a subtle multi-color cover, keeping it fully opaque before scratching and retaining a light texture effect.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "...or uska colour change kr do"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Before scratching, the ScratchCard overlay is fully opaque and is not the solid color #f43f5e.",
+        "A subtle texture effect remains visible on the overlay (e.g., speckle/grain), similar to the current implementation.",
+        "After scratching, erased regions reveal the underlying content exactly as before."
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Retry the build/deployment and fix any blocking build errors so the app successfully deploys with the scratch card fixes.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2",
+          "msg-3"
+        ],
+        "quotes": [
+          "Starting deployment process now 🍿",
+          "🙏 Sorry, deployment failed",
+          "Waps try kro bnane ka..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The project builds successfully without errors.",
+        "A deployment can be produced successfully after the changes are implemented."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (Shadcn components); compose them instead.",
+    "Do not edit immutable hook/bootstrap files: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
+    "Keep backend as a single Motoko actor; only add migration.mo if an upgrade requires state migration."
+  ],
+  "nonGoals": [
+    "No new pages, routes, or game mechanics changes outside the Today Special scratch-card interaction and overlay appearance.",
+    "No third-party services or external integrations."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

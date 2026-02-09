@@ -1,2 +1,3 @@
-# signup-3-option-menu-with-mini-game-scratch-reveal-and-external-links
-Exported from Caffeine project: Signup + 3-option menu with mini-game, scratch reveal, and external links
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

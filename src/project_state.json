@@ -1,0 +1,275 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Website with signup page leading to a menu (Enjoy, Today Special, Old Memory). Today Special is a scratch-to-reveal experience (glowing heart) that must not scroll/jump the page while scratching; it should reveal text only after ~50% scratch; scratch overlay color should be adjustable (e.g., pink -> white or varied colors). Old Memory: in addition to Close reload behavior, the Back option should reload the whole site and return to the Signup page.",
+  "architectural_notes": [
+    "Multi-page or SPA-style navigation: Signup -> Menu -> (Enjoy/Today Special/Old Memory) with Back actions",
+    "Today Special page needs configurable scratch-card canvas/container sizing (currently too small) and support for displaying a multi-line Hindi poem text block alongside/over the reveal experience.",
+    "Today Special no longer uses a photo asset; it uses a glowing heart component and scratch-to-reveal gating so the message/content stays hidden until scratched.",
+    "Today Special scratch canvas must lock/prevent page scroll during pointer/touch scratch interactions to avoid layout jumps/reloads.",
+    "Old Memory 'Back' behavior is a full reload to the Signup page (in addition to existing Close reload behavior, if both exist)."
+  ],
+  "known_issues": [
+    "Enjoy mini-game: tapping the glowing button does not relocate it to a new position / blink as expected (movement behavior appears broken).",
+    "Today Special: scratch card render area is too small (needs substantially larger container/canvas sizing).",
+    "Today Special: scratching causes the page to move/scroll (sometimes triggering reload); scratch interaction must be stabilized.",
+    "Deployment/build failed; needs retry and investigation."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-simple-signup-page-as-the-app-landing-screen-with-inputs-name-password-confirm-password-only-show-the-create-button-when-all-three-fields-are-non-empty-when-tapped-validate-that-password-and-confirm-password-match-if-they-match-proceed-to-the-main-menu-page-if-they-do-not-match-show-an-inline-error-message-in-english-and-keep-the-user-on-the-signup-page",
+      "title": "Create a simple Signup page as the app landing screen with inputs: Name, Password, Confirm Password. Only show the \"Create\" button when all three fields are non-empty. When tapped, validate that Password and Confirm Password match; if they match, proceed to the main Menu page; if they do not match, show an inline error message in English and keep the user on the Signup page.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-menu-page-shown-after-successful-signup-with-three-options-cards-buttons-enjoy-today-special-and-old-memory-each-option-navigates-to-its-respective-page-and-each-subpage-includes-a-back-action-that-returns-to-the-menu-page-except-where-explicitly-specified-otherwise",
+      "title": "Implement a Menu page shown after successful signup with three options/cards/buttons: \"Enjoy\", \"Today Special\", and \"Old Memory\". Each option navigates to its respective page, and each subpage includes a \"Back\" action that returns to the Menu page (except where explicitly specified otherwise).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-enjoy-mini-game-page-with-8-on-screen-buttons-before-the-game-starts-exactly-one-of-the-8-buttons-continuously-changes-color-brightness-the-shining-button-provide-a-start-button-below-the-8-buttons-when-start-is-tapped-show-an-instruction-banner-at-the-top-in-english-catch-the-glowing-button-the-glowing-button-is-the-same-one-that-was-already-color-changing",
+      "title": "Build the \"Enjoy\" mini-game page with 8 on-screen buttons. Before the game starts, exactly one of the 8 buttons continuously changes color/brightness (the 'shining' button). Provide a \"Start\" button below the 8 buttons. When Start is tapped, show an instruction banner at the top in English: \"Catch the glowing button.\" The glowing button is the same one that was already color-changing.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-glowing-button-movement-and-crack-blast-interaction-when-the-user-taps-the-glowing-button-after-start-it-moves-to-a-different-position-on-the-screen-top-bottom-left-right-variations-and-repeats-this-relocation-a-total-of-5-moves-after-the-5th-move-the-glowing-button-stops-moving-then-each-tap-on-that-stopped-button-progresses-through-3-states-1-small-crack-visual-2-bigger-crack-visual-3-blast-visual-after-the-blast-the-remaining-7-buttons-blast-one-by-one-automatically",
+      "title": "Implement the glowing-button movement and 'crack → blast' interaction: when the user taps the glowing button after Start, it moves to a different position on the screen (top/bottom/left/right variations) and repeats this relocation a total of 5 moves. After the 5th move, the glowing button stops moving. Then, each tap on that stopped button progresses through 3 states: (1) small crack visual, (2) bigger crack visual, (3) blast visual. After the blast, the remaining 7 buttons blast one-by-one automatically.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-the-cascade-blasts-transform-the-8-buttons-into-letter-tiles-showing-the-characters-in-this-exact-multiset-i-l-o-v-e-y-o-u-i-e-spelling-iloveyou-with-two-o-s-update-the-top-instruction-text-to-bring-all-tiles-to-the-correct-order-i-love-you-let-the-user-arrange-tiles-into-the-correct-final-order-i-then-love-then-you-i-e-full-sequence-i-l-o-v-e-y-o-u-when-the-arrangement-is-correct-change-tile-colors-to-a-completed-state-show-an-english-message-congratulations-you-win-and-show-a-button-back-to-menu-that-returns-to-the-menu-page",
+      "title": "After the cascade blasts, transform the 8 buttons into letter tiles showing the characters in this exact multiset: I, L, O, V, E, Y, O, U (i.e., spelling \"ILOVEYOU\" with two O's). Update the top instruction text to: \"Bring all tiles to the correct order (I LOVE YOU).\" Let the user arrange tiles into the correct final order: \"I\" then \"LOVE\" then \"YOU\" (i.e., full sequence: I L O V E Y O U). When the arrangement is correct, change tile colors to a 'completed' state, show an English message \"Congratulations, you win!\", and show a button \"Back to menu\" that returns to the Menu page.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-today-special-page-as-a-scratch-to-reveal-card-display-the-provided-uploaded-image-fully-covered-by-an-opaque-layer-and-show-an-english-prompt-scratch-to-reveal-as-the-user-scratches-mouse-touch-the-image-becomes-visible-in-the-scratched-areas-when-approximately-50-of-the-cover-area-has-been-scratched-automatically-reveal-the-entire-image-after-the-image-is-revealed-display-the-text-i-love-you-and-provide-a-back-button-to-return-to-the-menu-page",
+      "title": "Create the \"Today Special\" page as a scratch-to-reveal card: display the provided uploaded image fully covered by an opaque layer and show an English prompt: \"Scratch to reveal\". As the user scratches (mouse/touch), the image becomes visible in the scratched areas. When approximately 50% of the cover area has been scratched, automatically reveal the entire image. After the image is revealed, display the text \"I love you\" and provide a \"Back\" button to return to the Menu page.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-old-memory-page-with-two-large-buttons-one-labeled-star-and-one-labeled-moon-tapping-star-opens-this-exact-url-in-a-new-tab-window-https-makebysuraj-rji-caffeine-xyz-caffeineadmintoken-edfa6a9a6e0b9912a38ec99d2e965b4537647d1fe8c7d9cc14a9317f8f0cc157-tapping-moon-opens-this-exact-url-in-a-new-tab-window-https-available-silver-96o-draft-caffeine-xyz-on-the-old-memory-page-show-a-sweet-english-message-including-these-exact-sentences-i-love-you-i-miss-you-and-i-am-always-with-you-provide-a-close-button-tapping-close-reloads-the-current-site-app",
+      "title": "Create the \"Old Memory\" page with two large buttons: one labeled \"Star ⭐\" and one labeled \"Moon 🌙\". Tapping \"Star ⭐\" opens this exact URL in a new tab/window: https://makebysuraj-rji.caffeine.xyz/#caffeineAdminToken=edfa6a9a6e0b9912a38ec99d2e965b4537647d1fe8c7d9cc14a9317f8f0cc157. Tapping \"Moon 🌙\" opens this exact URL in a new tab/window: https://available-silver-96o-draft.caffeine.xyz/. On the Old Memory page, show a sweet English message including these exact sentences: \"I love you\", \"I miss you\", and \"I am always with you\". Provide a \"Close\" button; tapping Close reloads the current site/app.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-client-side-routing-navigation-so-the-app-has-distinct-screens-for-signup-menu-enjoy-today-special-and-old-memory-and-ensure-browser-refresh-preserves-being-on-the-current-route-no-forced-reset-to-signup-except-when-the-user-taps-close-on-old-memory-which-must-reload",
+      "title": "Add basic client-side routing/navigation so the app has distinct screens for Signup, Menu, Enjoy, Today Special, and Old Memory, and ensure browser refresh preserves being on the current route (no forced reset to Signup), except when the user taps \"Close\" on Old Memory which must reload.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-romantic-visual-theme-across-all-pages-colors-typography-spacing-button-styles-and-page-backgrounds-with-a-consistent-design-system-do-not-use-a-blue-purple-primary-palette-use-a-different-cohesive-palette",
+      "title": "Apply a coherent, romantic visual theme across all pages (colors, typography, spacing, button styles, and page backgrounds) with a consistent design system. Do not use a blue/purple primary palette; use a different cohesive palette.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-store-the-provided-image-as-a-static-asset-in-the-frontend-public-assets-and-render-it-directly-from-the-frontend-not-via-backend",
+      "title": "Store the provided image as a static asset in the frontend public assets and render it directly from the frontend (not via backend).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-enjoy-mini-game-so-the-currently-glowing-button-index-is-driven-by-the-game-state-from-the-useenjoygame-hook-rather-than-being-hardcoded-and-ensure-taps-on-the-glowing-button-visibly-relocate-it-to-a-different-position-for-the-first-5-successful-taps-after-start",
+      "title": "Fix the Enjoy mini-game so the currently glowing button index is driven by the game state (from the `useEnjoyGame` hook) rather than being hardcoded, and ensure taps on the glowing button visibly relocate it to a different position for the first 5 successful taps after Start.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clear-blink-pulse-animation-behavior-for-the-glowing-button-during-the-movement-phase-and-stop-the-blink-when-the-button-becomes-stationary-while-keeping-it-visually-distinct-so-the-user-knows-which-one-to-tap",
+      "title": "Add a clear blink/pulse animation behavior for the glowing button during the movement phase, and stop the blink when the button becomes stationary (while keeping it visually distinct so the user knows which one to tap).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-the-today-special-image-loading-robust-and-debuggable-ensure-the-scratch-card-image-path-resolves-correctly-in-production-builds-and-if-the-image-fails-to-load-show-an-english-inline-error-message-with-the-attempted-image-url",
+      "title": "Make the Today Special image loading robust and debuggable: ensure the scratch card image path resolves correctly in production builds, and if the image fails to load, show an English inline error message with the attempted image URL.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-increase-the-today-special-scratch-card-display-size-dramatically-user-requested-20-larger-remove-the-small-fixed-sizing-and-make-it-render-near-full-available-viewport-width-height-in-a-responsive-way-while-keeping-the-entire-scratch-card-visible-without-distortion",
+      "title": "Increase the Today Special scratch card display size dramatically (user requested ~20× larger): remove the small fixed sizing and make it render near full available viewport width/height in a responsive way, while keeping the entire scratch card visible without distortion.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-the-following-poem-text-exactly-preserve-line-breaks-and-punctuation-on-the-today-special-page-in-a-styled-text-block-e-g-a-card-so-it-is-clearly-readable",
+      "title": "Display the following poem text exactly (preserve line breaks and punctuation) on the Today Special page in a styled text block (e.g., a card) so it is clearly readable: \n\n\"आज थोडा प्यार जता दूं क्या, \nतुम मेरी हो सबको बता दूं क्या !\nतेरी कलाई जो पकड लू मैं, \nहाय ! मेरी जान गवादू क्या !\nमेरा कमरा बहुत उदास सा है, \nतेरी एक तस्वीर लगा दूं क्या !\nतुझे लिखने में दिन चला गया, सोचने में रात बितादूं क्या !\nतुझ पे ये जन्दिगी तमाम की है, कहो तो मेरी डायरी दिखादु क्या ।\"",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-today-special-page-to-remove-the-photo-based-scratch-reveal-and-replace-it-with-a-scratch-to-reveal-overlay-that-reveals-a-glowing-heart-after-reveal-the-heart-should-continuously-glow-pulse-and-display-alternating-text-that-switches-between-love-you-and-miss-you-with-each-phrase-appearing-and-disappearing-fade-in-out-in-a-loop",
+      "title": "Update the Today Special page to remove the photo-based scratch reveal and replace it with a scratch-to-reveal overlay that reveals a glowing heart. After reveal, the heart should continuously glow/pulse and display alternating text that switches between “Love you” and “Miss you”, with each phrase appearing and disappearing (fade in/out) in a loop.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-today-special-page-content-that-is-meant-to-be-revealed-including-the-heart-and-any-reveal-only-text-blocks-is-not-visible-before-the-user-scratches-only-the-scratch-prompt-and-the-scratch-surface-should-be-visible-initially-and-the-reveal-only-content-must-appear-only-after-the-scratch-threshold-is-reached-and-the-card-is-revealed",
+      "title": "Ensure all Today Special page content that is meant to be revealed (including the heart and any reveal-only text blocks) is not visible before the user scratches; only the scratch prompt and the scratch surface should be visible initially, and the reveal-only content must appear only after the scratch threshold is reached and the card is revealed.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-refactor-the-scratch-card-component-so-it-no-longer-requires-loading-an-image-url-to-function-the-scratch-layer-must-render-at-near-full-available-viewport-size-responsively-keeping-the-existing-dramatically-larger-behavior-and-it-must-support-revealing-arbitrary-underlying-content-e-g-the-glowing-heart-and-text-without-any-image-loading-error-state",
+      "title": "Refactor the scratch card component so it no longer requires loading an image URL to function. The scratch layer must render at near full available viewport size responsively (keeping the existing ‘dramatically larger’ behavior), and it must support revealing arbitrary underlying content (e.g., the glowing heart and text) without any image-loading error state.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-today-special-scratch-card-overlay-appearance-so-the-scratch-cover-color-is-not-the-current-solid-pink-f43f5e-use-either-a-a-white-light-cover-color-or-b-a-subtle-multi-color-cover-while-keeping-the-cover-fully-opaque-before-scratching-and-retaining-a-light-texture-effect",
+      "title": "Update the Today Special scratch-card overlay appearance so the scratch cover color is not the current solid pink (#f43f5e). Use either (a) a white/light cover color or (b) a subtle multi-color cover, while keeping the cover fully opaque before scratching and retaining a light texture effect.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-prevent-the-today-special-page-from-moving-scrolling-jumping-while-the-user-scratches-on-the-scratch-surface-mouse-or-touch-including-preventing-mobile-pull-to-refresh-overscroll-behavior-initiated-from-the-scratch-area",
+      "title": "Prevent the Today Special page from moving/scrolling/jumping while the user scratches on the scratch surface (mouse or touch), including preventing mobile pull-to-refresh/overscroll behavior initiated from the scratch area.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-today-special-reveal-only-content-the-poem-block-and-the-action-button-below-it-becomes-visible-only-after-the-scratch-threshold-50-is-reached-and-the-scratch-card-is-revealed-it-must-not-appear-earlier",
+      "title": "Ensure Today Special reveal-only content (the poem block and the action button below it) becomes visible only after the scratch threshold (~50%) is reached and the scratch card is revealed; it must not appear earlier.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-old-memory-page-add-a-back-option-or-change-the-existing-back-behavior-if-present-in-the-ui-so-that-tapping-back-performs-a-full-site-reload-and-returns-the-user-to-the-signup-page-route-keep-the-existing-close-button-behavior-intact",
+      "title": "On the Old Memory page, add a \"Back\" option (or change the existing Back behavior if present in the UI) so that tapping Back performs a full site reload and returns the user to the Signup page route ('/'). Keep the existing Close button behavior intact.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-prevent-the-today-special-scratch-interaction-from-causing-any-page-movement-scrolling-jumping-while-the-user-scratches-on-the-scratchcard-surface-mouse-or-touch-including-preventing-mobile-overscroll-pull-to-refresh-initiated-from-the-scratch-area",
+      "title": "Prevent the Today Special scratch interaction from causing any page movement/scrolling/jumping while the user scratches on the ScratchCard surface (mouse or touch), including preventing mobile overscroll/pull-to-refresh initiated from the scratch area.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-change-the-scratchcard-scratch-cover-overlay-color-so-it-is-not-the-current-solid-pink-f43f5e-use-a-light-white-cover-color-or-a-subtle-multi-color-cover-keeping-it-fully-opaque-before-scratching-and-retaining-a-light-texture-effect",
+      "title": "Change the ScratchCard scratch cover overlay color so it is not the current solid pink (#f43f5e). Use a light/white cover color or a subtle multi-color cover, keeping it fully opaque before scratching and retaining a light texture effect.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-retry-the-build-deployment-and-fix-any-blocking-build-errors-so-the-app-successfully-deploys-with-the-scratch-card-fixes",
+      "title": "Retry the build/deployment and fix any blocking build errors so the app successfully deploys with the scratch card fixes.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Signup page with name, password, confirm password; show Create button only when all three fields filled; on Create navigate to menu page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Menu page with 3 options: Enjoy, Today Special, Old Memory",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Enjoy mini-game page: 8 buttons with one highlighted/colour-changing, Start button, instruction message at top, moving target button 5 times, crack-on-tap progression then blast and cascade blasts, reveal letters i l o v e y o u, then letter-arrangement puzzle to form 'I love you', win message and Back button",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Old Memory page: two buttons (Star ⭐ and Moon 🌙) opening provided external links; show message 'I love you I miss you I am always with you'; Close button reloads the site",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Revise Today Special: remove the photo; show a glowing heart instead, with alternating text 'Love you' and 'Miss you' that appears/disappears; add a scratch-to-reveal overlay so the text/content only shows after the user scratches (not visible by default)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Today Special scratch: change scratch overlay color(s) (e.g., make the top pink color white or use multiple colors)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Today Special scratch interaction: prevent page from moving/scrolling/jumping while scratching (avoid accidental reload)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Old Memory: make the Back option reload the whole site and return to the Signup page (not just navigate back to menu)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Signup + 3-option menu with mini-game, scratch reveal, and external links",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
